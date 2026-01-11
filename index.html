@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Interview Journal 2025–2026</title>
+
+<style>
+body {
+    background: #0e0e0e;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 16px;
+    vertical-align: top;
+}
+
+th {
+    background: #111;
+    text-align: left;
+    font-size: 18px;
+}
+
+/* CLICKABLE TEXT */
+.clickable {
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.clickable:hover {
+    color: #00ffff;
+}
+
+/* IMAGE EFFECT */
+.glow-img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 12px;
+    animation: hueGlow 2s ease-in-out infinite alternate;
+    box-shadow: 0 0 20px rgba(0,255,255,0.6);
+}
+
+@keyframes hueGlow {
+    0% {
+        filter: hue-rotate(0deg) saturate(1);
+        box-shadow: 0 0 15px #ff00ff;
+    }
+    100% {
+        filter: hue-rotate(180deg) saturate(2);
+        box-shadow: 0 0 25px #00ffff;
+    }
+}
+
+/* HEADER */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table>
+<tr>
+<th>Panayam / Sagot</th>
+<th>Visual</th>
+</tr>
+
+<tr>
+<td class="clickable" onclick="speakText(this.innerText, 'male')">
+Kung pagdedebatehan natin lung sino pipiliin mo para mapanalo ang iyong nararamdaman anomas matimbang utak polygamy or monogamy, bigamy move on kasi hindi makamove on sa isang puso lang na sya lang wala ng iba 
+
+Ang sagot ko oo polygamy utak tayo kung hindi sila magseselos lahat loyal makikita mo yung ugali ng matatag na samahan at ito yung pagiging loyal sa lahat kasi concubinage hindi tanga kasi hindi galit kung may kasalanan man ang partner natin lahat sila controlado sa isip kasi kung fofocus pa tayo sa nararamdaman natin hindi ko hawak sila maghabol panalo wala g nararamdaman mas mahal natin utak nila ang masakit lang sa monogamy siya lang ba tao sa mundo kung hindi magwork sa iba magseselos yung isa kaya pala hirap makamove on sa isa lang nagsasayang sya ng buhay at isa pa. pano yung mga bagong darating nakaharang sa isla kasi ang monogamy sementeryo yan kung fofocus ka doon. bahala ka dyan sinubukan ko nayang 1 is to 1 ang immature damihin natin mga nanay natin para kapag naglaban sina ex sa third party nila mas docus dila sakin kasi kung ako pa nagfocus sa isa ayaw nya nga sa 1 is to 1 impiyerno ang monogamy anong kausap wala nayun. lahat ng pinaghirapan sa 1 masakit pero kailangan iwan na yung monogamy kasi mahal ko sila polygamy mahal kita wag yun ang tawag sa monogamy tanga ok.
+</td>
+
+<td>
+<img class="glow-img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Journal Image">
+</td>
+</tr>
+
+<tr>
+<td class="clickable" onclick="speakText(this.innerText, 'female')">
+Interview Journal Entry — 2025–2026  
+Pagitan ng utak at puso, pinili ko ang utak. Hindi galit, hindi selos, hindi kulong sa isang kwento. Ang mahalaga ay malinaw ang isip, may consent, at may respeto sa lahat ng kasangkot.
+</td>
+
+<td>
+<img class="glow-img" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" alt="Reflection Image">
+</td>
+</tr>
+
+</table>
+
+<script>
+function speakText(text, gender) {
+    if (!window.speechSynthesis) {
+        alert("Hindi supported ang speech sa browser na ito.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "fil-PH";
+    utterance.rate = 0.95;
+    utterance.pitch = gender === "female" ? 1.2 : 0.9;
+
+    const voices = speechSynthesis.getVoices();
+    let selectedVoice = voices.find(v => 
+        v.lang.includes("fil") || v.lang.includes("tl")
+    );
+
+    if (selectedVoice) {
+        utterance.voice = selectedVoice;
+    }
+
+    speechSynthesis.speak(utterance);
+}
+
+// Load voices properly
+window.speechSynthesis.onvoiceschanged = () => {};
+</script>
+
+</body>
+</html>
